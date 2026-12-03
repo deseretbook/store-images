@@ -59,7 +59,7 @@ h1{font:400 clamp(34px,4.6vw,60px)/1.15 var(--disp);margin:0 0 14px;letter-spaci
 .shots-wrap{position:relative}
 .shots{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
 .shots::-webkit-scrollbar{display:none}
-.shot{flex:none;height:300px;aspect-ratio:2640/5736;max-width:100%;scroll-snap-align:start;border-radius:8px;overflow:hidden;padding:0;border:1px solid var(--line)}
+.shot{flex:none;height:300px;aspect-ratio:1125/2000;max-width:100%;scroll-snap-align:start;border-radius:8px;overflow:hidden;padding:0;border:1px solid var(--line)}
 .shot img{width:100%;height:100%;object-fit:cover;display:block}
 .nb{position:absolute;top:50%;transform:translateY(-50%);width:40px;height:40px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(60,64,67,.3),0 4px 8px rgba(60,64,67,.15);display:grid;place-items:center;color:var(--dim);z-index:2}
 .nb svg{width:18px;height:18px}.nb.p{left:-20px}.nb.n{right:-20px}
@@ -305,17 +305,17 @@ footer{border-top:1px solid var(--line);margin-top:20px}
 <script>
 {
 const $=s=>document.querySelector(s);
-const order=[1,4,2,7,5,6,3];
+const order=[1,7,3,4,6,2,5];
 const caps=["Deseret Book's Digital Library in Your Pocket","Clean Music Has Arrived","Find Your Next Favorite Read","Everything You Love, On the Go","Content You Won't Find Anywhere Else","Save What Speaks to You","Your Audiobooks, Ready to Play"];
 const shots=$('#shots');
-shots.innerHTML=order.map((n,i)=>`<button class="shot" data-i="${i}" aria-label="Open screenshot ${i+1}: ${caps[i]}"><img src="img/shot${n}.jpg" alt="${caps[i]}"></button>`).join('');
+shots.innerHTML=order.map((n,i)=>`<button class="shot" data-i="${i}" aria-label="Open screenshot ${i+1}: ${caps[i]}"><img src="img/play${n}.jpg" alt="${caps[i]}"></button>`).join('');
 const step=d=>shots.scrollBy({left:d*shots.clientWidth*.8,behavior:'smooth'});
 const upd=()=>{$('#prev').disabled=shots.scrollLeft<4;$('#next').disabled=shots.scrollLeft+shots.clientWidth>=shots.scrollWidth-4};
 shots.addEventListener('scroll',upd);new ResizeObserver(upd).observe(shots);
 $('#prev').addEventListener('click',()=>step(-1));$('#next').addEventListener('click',()=>step(1));
 
 let cur=0;const lb=$('#lb'),dlg=$('#dlg');
-const show=i=>{cur=(i+order.length)%order.length;$('#lbi').src=`img/shot${order[cur]}.jpg`;$('#lbi').alt=caps[cur];$('#lbc').textContent=`${cur+1} of ${order.length}`};
+const show=i=>{cur=(i+order.length)%order.length;$('#lbi').src=`img/play${order[cur]}.jpg`;$('#lbi').alt=caps[cur];$('#lbc').textContent=`${cur+1} of ${order.length}`};
 [...shots.children].forEach(b=>b.addEventListener('click',()=>{show(+b.dataset.i);lb.hidden=false;$('#lx').focus()}));
 $('#lp').addEventListener('click',()=>show(cur-1));$('#ln').addEventListener('click',()=>show(cur+1));
 $('#lx').addEventListener('click',()=>lb.hidden=true);
