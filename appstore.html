@@ -361,7 +361,7 @@ $('#mbtn').addEventListener('click',()=>$('#side').classList.toggle('show'));
 
 const order=[1,4,2,7,5,6,3];
 const caps=["Deseret Book's Digital Library in Your Pocket","Clean Music Has Arrived","Find Your Next Favorite Read","Everything You Love, On the Go","Content You Won't Find Anywhere Else","Save What Speaks to You","Your Audiobooks, Ready to Play"];
-if(document.documentElement.classList.contains('nomusic')){const k=caps.indexOf('Clean Music Has Arrived');order.splice(k,1);caps.splice(k,1)}
+if(document.documentElement.classList.contains('nomusic')){const k=caps.indexOf('Clean Music Has Arrived'),f=caps.indexOf('Find Your Next Favorite Read');order[k]=8;caps[k]=caps[f];order.splice(f,1);caps.splice(f,1)}
 const shots=$('#shots');
 shots.innerHTML=caps.map((c,i)=>`<button class="shot" data-i="${i}" aria-label="Open screenshot ${i+1}: ${c}"><img src="img/shot${order[i]}.jpg?v=3" alt="${c}" loading="${i<5?'eager':'lazy'}"></button>`).join('');
 const items=[...shots.children];
