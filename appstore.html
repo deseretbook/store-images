@@ -184,6 +184,8 @@ footer .lang a{color:var(--dim)}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
+<script>if(new URLSearchParams(location.search).get('music')==='off')document.documentElement.classList.add('nomusic')</script>
+<style>html.nomusic [data-m=on],html:not(.nomusic) [data-m=off]{display:none!important}</style>
 </head>
 <body>
 <div class="app">
@@ -236,17 +238,19 @@ footer .lang a{color:var(--dim)}
 
     <section>
       <div class="desc clamp" id="desc">
-        <p><strong>Deseret Bookshelf: Books, Audiobooks &amp; Podcasts in One App</strong></p>
+        <p><strong>Deseret Bookshelf: Books, Audiobooks<span data-m="on">, Music</span> &amp; Podcasts in One App</strong></p>
         <p>Find your next favorite read. Clean romance, suspense, fantasy, inspiring true stories and faith-filled books are all in one app. 📚🎧</p>
-        <p>Deseret Bookshelf is your library for uplifting, family-friendly reading and listening. Get lost in a page-turning novel, listen to an audiobook on your commute, or spend a quiet moment in scripture study. Start free today. Subscribe to Deseret Bookshelf+ for unlimited access to more than 4,000 eBooks and the full audiobook collection.</p>
+        <p>Deseret Bookshelf is your library for uplifting, family-friendly reading and listening. Get lost in a page-turning novel, listen to an audiobook on your commute,<span data-m="on"> fill your home with uplifting music,</span> or spend a quiet moment in scripture study. Start free today. Subscribe to Deseret Bookshelf+ for unlimited access to more than 4,000 eBooks and the full audiobook collection.</p>
         <h3>✨ WHAT'S INSIDE</h3>
         <ul><li>Clean fiction: romance, suspense, mystery, fantasy and historical novels</li><li>Inspiring biographies, history and true stories</li><li>Self-improvement and inspirational titles</li><li>Faith, gospel and scripture study books from trusted authors</li><li>Family-friendly stories for every age</li></ul>
         <h3>🔍 DISCOVER &amp; SEARCH</h3>
-        <ul><li>Browse thousands of eBooks, audiobooks and podcasts by genre or topic</li><li>See what's trending with other readers right now</li><li>Find what you're looking for fast with smart filters and universal search</li><li>Follow your favorite authors and see their most popular books</li></ul>
+        <ul><li>Browse thousands of eBooks, audiobooks<span data-m="on">, music</span> and podcasts by genre or topic</li><li>See what's trending with other readers right now</li><li>Find what you're looking for fast with smart filters and universal search</li><li>Follow your favorite authors and see their most popular books</li></ul>
         <h3>📖 EBOOK READER</h3>
         <ul><li>Adjust fonts, spacing, and light, dark or sepia mode for comfortable reading</li><li>Choose between scrolling and page-flip modes</li><li>Highlight passages, bookmark favorites and add personal notes</li><li>Tap scripture references to see the linked verses right away</li><li>Sync your notes and reading progress across all your devices</li></ul>
         <h3>🎧 AUDIOBOOK PLAYER</h3>
         <ul><li>Listen to more than 2,500 professionally narrated audiobooks</li><li>Take your books on the road with Apple CarPlay 🚗</li><li>Use playback speed, sleep timer, chapter skip and 30-second rewind</li><li>Keep listening in the background and pick up where you left off on any device</li></ul>
+        <h3 data-m="on">🎵 MUSIC</h3>
+        <ul data-m="on"><li>Listen to clean, uplifting music for a reverent home</li><li>Find new albums picked for you based on what you listen to</li><li>Keep your music, books and audiobooks together in one library</li></ul>
         <h3>🎙️ PODCASTS</h3>
         <ul><li>Subscribe to uplifting podcasts on faith, family and everyday life</li><li>Download episodes for offline listening, or stream anywhere</li><li>Listen at your own pace with speed control</li></ul>
         <h3>💬 DAILY INSPIRATION</h3>
@@ -357,6 +361,7 @@ $('#mbtn').addEventListener('click',()=>$('#side').classList.toggle('show'));
 
 const order=[1,4,2,7,5,6,3];
 const caps=["Deseret Book's Digital Library in Your Pocket","Clean Music Has Arrived","Find Your Next Favorite Read","Everything You Love, On the Go","Content You Won't Find Anywhere Else","Save What Speaks to You","Your Audiobooks, Ready to Play"];
+if(document.documentElement.classList.contains('nomusic')){const k=caps.indexOf('Clean Music Has Arrived');order.splice(k,1);caps.splice(k,1)}
 const shots=$('#shots');
 shots.innerHTML=caps.map((c,i)=>`<button class="shot" data-i="${i}" aria-label="Open screenshot ${i+1}: ${c}"><img src="img/shot${order[i]}.jpg?v=3" alt="${c}" loading="${i<5?'eager':'lazy'}"></button>`).join('');
 const items=[...shots.children];

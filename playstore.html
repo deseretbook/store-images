@@ -160,6 +160,8 @@ footer{border-top:1px solid var(--line);margin-top:20px}
   .logo span{display:none}
 }
 </style>
+<script>if(new URLSearchParams(location.search).get('music')==='off')document.documentElement.classList.add('nomusic')</script>
+<style>html.nomusic [data-m=on],html:not(.nomusic) [data-m=off]{display:none!important}</style>
 </head>
 <body>
 <div class="top"><div class="wrap">
@@ -204,9 +206,9 @@ footer{border-top:1px solid var(--line);margin-top:20px}
 
     <section class="about">
       <h2>About this app <button id="aboutBtn" aria-label="Open full description"><svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" fill="none"/></svg></button></h2>
-      <p>Deseret Bookshelf: Books, Audiobooks &amp; Podcasts in One App</p>
+      <p>Deseret Bookshelf: Books, Audiobooks<span data-m="on">, Music</span> &amp; Podcasts in One App</p>
       <p>Find your next favorite read. Clean romance, suspense, fantasy, inspiring true stories and faith-filled books are all in one app. 📚🎧</p>
-      <p>Deseret Bookshelf is your library for uplifting, family-friendly reading and listening. Get lost in a page-turning novel, listen to an audiobook on your commute, or spend a quiet moment in scripture study…</p>
+      <p>Deseret Bookshelf is your library for uplifting, family-friendly reading and listening. Get lost in a page-turning novel, listen to an audiobook on your commute,<span data-m="on"> fill your home with uplifting music,</span> or spend a quiet moment in scripture study…</p>
       <div class="up"><b>Updated on</b><span>Dec 1, 2026</span></div>
       <a class="chip" href="#">Books &amp; Reference</a>
     </section>
@@ -269,17 +271,19 @@ footer{border-top:1px solid var(--line);margin-top:20px}
   <div class="dlg" role="dialog" aria-modal="true" aria-labelledby="dlgt">
     <header><img src="img/icon.png" alt=""><div><b id="dlgt">Deseret Bookshelf</b><small>About this app</small></div><button class="ibtn" id="dlgx" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2"/></svg></button></header>
     <div class="bd">
-        <p><strong>Deseret Bookshelf: Books, Audiobooks &amp; Podcasts in One App</strong></p>
+        <p><strong>Deseret Bookshelf: Books, Audiobooks<span data-m="on">, Music</span> &amp; Podcasts in One App</strong></p>
         <p>Find your next favorite read. Clean romance, suspense, fantasy, inspiring true stories and faith-filled books are all in one app. 📚🎧</p>
-        <p>Deseret Bookshelf is your library for uplifting, family-friendly reading and listening. Get lost in a page-turning novel, listen to an audiobook on your commute, or spend a quiet moment in scripture study. Start free today. Subscribe to Deseret Bookshelf+ for unlimited access to more than 4,000 eBooks and the full audiobook collection.</p>
+        <p>Deseret Bookshelf is your library for uplifting, family-friendly reading and listening. Get lost in a page-turning novel, listen to an audiobook on your commute,<span data-m="on"> fill your home with uplifting music,</span> or spend a quiet moment in scripture study. Start free today. Subscribe to Deseret Bookshelf+ for unlimited access to more than 4,000 eBooks and the full audiobook collection.</p>
         <h3>✨ WHAT'S INSIDE</h3>
         <ul><li>Clean fiction: romance, suspense, mystery, fantasy and historical novels</li><li>Inspiring biographies, history and true stories</li><li>Self-improvement and inspirational titles</li><li>Faith, gospel and scripture study books from trusted authors</li><li>Family-friendly stories for every age</li></ul>
         <h3>🔍 DISCOVER &amp; SEARCH</h3>
-        <ul><li>Browse thousands of eBooks, audiobooks and podcasts by genre or topic</li><li>See what's trending with other readers right now</li><li>Find what you're looking for fast with smart filters and universal search</li><li>Follow your favorite authors and see their most popular books</li></ul>
+        <ul><li>Browse thousands of eBooks, audiobooks<span data-m="on">, music</span> and podcasts by genre or topic</li><li>See what's trending with other readers right now</li><li>Find what you're looking for fast with smart filters and universal search</li><li>Follow your favorite authors and see their most popular books</li></ul>
         <h3>📖 EBOOK READER</h3>
         <ul><li>Adjust fonts, spacing, and light, dark or sepia mode for comfortable reading</li><li>Choose between scrolling and page-flip modes</li><li>Highlight passages, bookmark favorites and add personal notes</li><li>Tap scripture references to see the linked verses right away</li><li>Sync your notes and reading progress across all your devices</li></ul>
         <h3>🎧 AUDIOBOOK PLAYER</h3>
         <ul><li>Listen to more than 2,500 professionally narrated audiobooks</li><li>Take your books on the road with Android Auto 🚗</li><li>Use playback speed, sleep timer, chapter skip and 30-second rewind</li><li>Keep listening in the background and pick up where you left off on any device</li></ul>
+        <h3 data-m="on">🎵 MUSIC</h3>
+        <ul data-m="on"><li>Listen to clean, uplifting music for a reverent home</li><li>Find new albums picked for you based on what you listen to</li><li>Keep your music, books and audiobooks together in one library</li></ul>
         <h3>🎙️ PODCASTS</h3>
         <ul><li>Subscribe to uplifting podcasts on faith, family and everyday life</li><li>Download episodes for offline listening, or stream anywhere</li><li>Listen at your own pace with speed control</li></ul>
         <h3>💬 DAILY INSPIRATION</h3>
@@ -307,6 +311,7 @@ footer{border-top:1px solid var(--line);margin-top:20px}
 const $=s=>document.querySelector(s);
 const order=[1,7,3,4,6,2,5];
 const caps=["Deseret Book's Digital Library in Your Pocket","Clean Music Has Arrived","Find Your Next Favorite Read","Everything You Love, On the Go","Content You Won't Find Anywhere Else","Save What Speaks to You","Your Audiobooks, Ready to Play"];
+if(document.documentElement.classList.contains('nomusic')){const k=caps.indexOf('Clean Music Has Arrived');order.splice(k,1);caps.splice(k,1)}
 const shots=$('#shots');
 shots.innerHTML=order.map((n,i)=>`<button class="shot" data-i="${i}" aria-label="Open screenshot ${i+1}: ${caps[i]}"><img src="img/play${n}.jpg?v=3" alt="${caps[i]}"></button>`).join('');
 const step=d=>shots.scrollBy({left:d*shots.clientWidth*.8,behavior:'smooth'});
