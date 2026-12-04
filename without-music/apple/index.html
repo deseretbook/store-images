@@ -106,8 +106,8 @@ const fav={
   play:'<svg class="fav" viewBox="0 0 16 16"><path d="M3 1.5l7.5 6.5L3 14.5z" fill="#34a853"/><path d="M3 1.5l5 4.3-1.8 2.2z" fill="#4285f4"/><path d="M3 14.5l5-4.3-1.8-2.2z" fill="#ea4335"/><path d="M8 5.8l2.5 2.2L8 10.2 6.2 8z" fill="#fbbc04"/></svg>'
 };
 const tabs=[
-  {id:'app-store',title:'Deseret Bookshelf - App Store',fav:fav.ios,host:'apps.apple.com',path:'/us/app/deseret-bookshelf',src:'appstore.html?v=5'},
-  {id:'google-play',title:'Deseret Bookshelf - Apps on Google Play',fav:fav.play,host:'play.google.com',path:'/store/apps/details?id=com.deseretbook.bookshelf',src:'playstore.html?v=5'}
+  {id:'app-store',title:'Deseret Bookshelf - App Store',fav:fav.ios,host:'apps.apple.com',path:'/us/app/deseret-bookshelf',src:'appstore.html?v=6'},
+  {id:'google-play',title:'Deseret Bookshelf - Apps on Google Play',fav:fav.play,host:'play.google.com',path:'/store/apps/details?id=com.deseretbook.bookshelf',src:'playstore.html?v=6'}
 ];
 const load=$('#load');let frame=null;
 $('#tabs').innerHTML=tabs.map(t=>`<button class="tab" role="tab" id="t-${t.id}" data-id="${t.id}">${t.fav}<span>${t.title}</span><i class="x" aria-hidden="true"><svg viewBox="0 0 8 8"><path d="M1 1l6 6M7 1L1 7" stroke="currentColor" stroke-width="1.3"/></svg></i></button>`).join('');
