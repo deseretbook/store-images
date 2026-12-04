@@ -98,6 +98,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 <script>
 {
 const $=s=>document.querySelector(s);
+const P=window.PRESET||{},ROOT=P.root||'';
+const musOff=P.music?P.music==='off':new URLSearchParams(location.search).get('music')==='off';
 const fav={
   ios:'<svg class="fav" viewBox="0 0 16 16"><rect width="16" height="16" rx="4" fill="#0a84ff"/><path d="M5 11.5l3-7 3 7M5.9 9.4h4.2" stroke="#fff" stroke-width="1.3" stroke-linecap="round" fill="none"/></svg>',
   play:'<svg class="fav" viewBox="0 0 16 16"><path d="M3 1.5l7.5 6.5L3 14.5z" fill="#34a853"/><path d="M3 1.5l5 4.3-1.8 2.2z" fill="#4285f4"/><path d="M3 14.5l5-4.3-1.8-2.2z" fill="#ea4335"/><path d="M8 5.8l2.5 2.2L8 10.2 6.2 8z" fill="#fbbc04"/></svg>'
@@ -116,7 +118,7 @@ const open=id=>{
   document.querySelectorAll('.tab').forEach(b=>{const on=b.dataset.id===t.id;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)});
   $('#url').innerHTML=`${t.host}<span class="h">${t.path.replace(/&/g,'&amp;')}</span>`;
   document.querySelectorAll('.fr').forEach(f=>f.hidden=true);
-  frame=$('#f-'+t.id);frame.hidden=false;if(!frame.getAttribute('src'))frame.src=t.src+(location.search?'&'+location.search.slice(1):'');
+  frame=$('#f-'+t.id);frame.hidden=false;if(!frame.getAttribute('src'))frame.src=ROOT+t.src+(musOff?'&music=off':'');
   loading();
   if(location.hash!=='#'+t.id)history.replaceState(null,'','#'+t.id);
 };
@@ -125,10 +127,9 @@ $('#tabs').addEventListener('keydown',e=>{if(e.key!=='ArrowRight'&&e.key!=='Arro
 $('#reload').addEventListener('click',()=>{frame.contentWindow.location.reload();loading()});
 $('#back').addEventListener('click',()=>{try{frame.contentWindow.scrollTo({top:0,behavior:'smooth'})}catch(e){}});
 window.addEventListener('hashchange',()=>open(location.hash.slice(1)));
-const musOff=new URLSearchParams(location.search).get('music')==='off';
 const mus=$('#mus');mus.setAttribute('aria-pressed',!musOff);mus.querySelector('span').textContent=musOff?'Music off':'Music on';
-mus.addEventListener('click',()=>{location.href=location.pathname+(musOff?'':'?music=off')+location.hash});
-open(location.hash.slice(1)||'app-store');
+mus.addEventListener('click',()=>{location.href=P.music?ROOT+(musOff?'with-music/':'without-music/')+(P.store?P.store+'/':'')+location.hash:location.pathname+(musOff?'':'?music=off')+location.hash});
+open(location.hash.slice(1)||P.tab||'app-store');
 }
 </script>
 </body>
