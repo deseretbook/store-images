@@ -310,18 +310,17 @@ footer{border-top:1px solid var(--line);margin-top:20px}
 <script>
 {
 const $=s=>document.querySelector(s);
-const order=[1,7,3,4,6,2,5];
-const caps=["Deseret Book's Digital Library in Your Pocket","Clean Music Has Arrived","Find Your Next Favorite Read","Everything You Love, On the Go","Content You Won't Find Anywhere Else","Save What Speaks to You","Your Audiobooks, Ready to Play"];
-if(document.documentElement.classList.contains('nomusic')){const k=caps.indexOf('Clean Music Has Arrived'),f=caps.indexOf('Find Your Next Favorite Read');order[k]=8;caps[k]=caps[f];order.splice(f,1);caps.splice(f,1)}
+const order=[1,2,3,4,5,6,7,8];
+const caps=["Bought It at Deseret Book?","Get Unlimited Access With Bookshelf+","Books You Can Feel Good About","Your Audiobooks, Ready to Play","Content You Won't Find Anywhere Else","Everything You Love, On the Go","Content You Won't Find Anywhere Else","Save What Speaks to You"];
 const shots=$('#shots');
-shots.innerHTML=order.map((n,i)=>`<button class="shot" data-i="${i}" aria-label="Open screenshot ${i+1}: ${caps[i]}"><img src="img/play${n}.jpg?v=3" alt="${caps[i]}"></button>`).join('');
+shots.innerHTML=order.map((n,i)=>`<button class="shot" data-i="${i}" aria-label="Open screenshot ${i+1}: ${caps[i]}"><img src="img/gp${n}.jpg?v=1" alt="${caps[i]}"></button>`).join('');
 const step=d=>shots.scrollBy({left:d*shots.clientWidth*.8,behavior:'smooth'});
 const upd=()=>{$('#prev').disabled=shots.scrollLeft<4;$('#next').disabled=shots.scrollLeft+shots.clientWidth>=shots.scrollWidth-4};
 shots.addEventListener('scroll',upd);new ResizeObserver(upd).observe(shots);
 $('#prev').addEventListener('click',()=>step(-1));$('#next').addEventListener('click',()=>step(1));
 
 let cur=0;const lb=$('#lb'),dlg=$('#dlg');
-const show=i=>{cur=(i+order.length)%order.length;$('#lbi').src=`img/play${order[cur]}.jpg?v=3`;$('#lbi').alt=caps[cur];$('#lbc').textContent=`${cur+1} of ${order.length}`};
+const show=i=>{cur=(i+order.length)%order.length;$('#lbi').src=`img/gp${order[cur]}.jpg?v=1`;$('#lbi').alt=caps[cur];$('#lbc').textContent=`${cur+1} of ${order.length}`};
 [...shots.children].forEach(b=>b.addEventListener('click',()=>{show(+b.dataset.i);lb.hidden=false;$('#lx').focus()}));
 $('#lp').addEventListener('click',()=>show(cur-1));$('#ln').addEventListener('click',()=>show(cur+1));
 $('#lx').addEventListener('click',()=>lb.hidden=true);

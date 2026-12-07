@@ -359,11 +359,10 @@ $('#nav2').innerHTML=['Categories','Books','Photo & Video','Health & Fitness','P
 document.querySelectorAll('.nav a').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();document.querySelectorAll('.nav a').forEach(x=>x.classList.remove('on'));a.classList.add('on');$('#side').classList.remove('show')}));
 $('#mbtn').addEventListener('click',()=>$('#side').classList.toggle('show'));
 
-const order=[1,4,2,7,5,6,3];
-const caps=["Deseret Book's Digital Library in Your Pocket","Clean Music Has Arrived","Find Your Next Favorite Read","Everything You Love, On the Go","Content You Won't Find Anywhere Else","Save What Speaks to You","Your Audiobooks, Ready to Play"];
-if(document.documentElement.classList.contains('nomusic')){const k=caps.indexOf('Clean Music Has Arrived'),f=caps.indexOf('Find Your Next Favorite Read');order[k]=8;caps[k]=caps[f];order.splice(f,1);caps.splice(f,1)}
+const order=[1,3,8,7,6,2,5,4];
+const caps=["Bought It at Deseret Book?","Get Unlimited Access With Bookshelf+","Books You Can Feel Good About","Your Audiobooks, Ready to Play","Content You Won't Find Anywhere Else","Everything You Love, On the Go","Find Your Next Favorite Read","Save What Speaks to You"];
 const shots=$('#shots');
-shots.innerHTML=caps.map((c,i)=>`<button class="shot" data-i="${i}" aria-label="Open screenshot ${i+1}: ${c}"><img src="img/shot${order[i]}.jpg?v=3" alt="${c}" loading="${i<5?'eager':'lazy'}"></button>`).join('');
+shots.innerHTML=caps.map((c,i)=>`<button class="shot" data-i="${i}" aria-label="Open screenshot ${i+1}: ${c}"><img src="img/as${order[i]}.webp?v=4" alt="${c}" loading="${i<5?'eager':'lazy'}"></button>`).join('');
 const items=[...shots.children];
 const step=d=>{shots.scrollBy({left:d*shots.clientWidth*.8,behavior:'smooth'})};
 const upd=()=>{$('#prev').disabled=shots.scrollLeft<4;$('#next').disabled=shots.scrollLeft+shots.clientWidth>=shots.scrollWidth-4};
@@ -371,7 +370,7 @@ shots.addEventListener('scroll',upd);new ResizeObserver(upd).observe(shots);
 $('#prev').addEventListener('click',()=>step(-1));$('#next').addEventListener('click',()=>step(1));
 
 let cur=0;const lb=$('#lb');
-const show=i=>{cur=(i+items.length)%items.length;$('#lbi').src=`img/shot${order[cur]}.jpg?v=3`;$('#lbi').alt=caps[cur];$('#lbc').textContent=`${cur+1} of ${items.length}`};
+const show=i=>{cur=(i+items.length)%items.length;$('#lbi').src=`img/as${order[cur]}.webp?v=4`;$('#lbi').alt=caps[cur];$('#lbc').textContent=`${cur+1} of ${items.length}`};
 items.forEach(b=>b.addEventListener('click',()=>{show(+b.dataset.i);lb.hidden=false;$('#lx').focus()}));
 $('#lp').addEventListener('click',()=>show(cur-1));$('#ln').addEventListener('click',()=>show(cur+1));
 $('#lx').addEventListener('click',()=>lb.hidden=true);

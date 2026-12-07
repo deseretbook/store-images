@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>App Store iPhone</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<script>if(new URLSearchParams(location.search).get('music')==='off')document.documentElement.classList.add('nomusic')</script>
+<style>
+/* The App Store app on iPhone (iOS 26), product page, light mode, 402 pt wide */
+:root{color-scheme:light;--bg:#fff;--ink:#000;--dim:#8a8a8e;--line:#e3e3e8;--blue:#007aff;--fill:#f2f2f7;
+  --sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","Inter","Helvetica Neue",Arial,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+html.nomusic [data-m=on],html:not(.nomusic) [data-m=off]{display:none!important}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font:15px/1.35 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px;border-radius:6px}
+.status{position:sticky;top:0;z-index:30;height:54px;display:flex;align-items:center;justify-content:space-between;padding:6px 32px 0 40px;font-weight:600;font-size:16px;background:rgba(255,255,255,.92);backdrop-filter:blur(16px)}
+.status .r{display:flex;gap:6px;align-items:center}
+.status svg{height:12px}
+.navb{position:sticky;top:54px;z-index:30;display:flex;align-items:center;justify-content:space-between;height:44px;padding:0 16px 0 8px;background:rgba(255,255,255,.92);backdrop-filter:blur(16px)}
+.back{display:flex;align-items:center;gap:2px;color:var(--blue);font-size:17px;height:44px;padding:0 6px}
+.back svg{width:13px;height:21px}
+.navb .mini{display:flex;align-items:center;gap:10px;opacity:0;transition:opacity .2s}
+.navb.sc .mini{opacity:1}
+.mini img{width:30px;height:30px;border-radius:7px}
+.get{background:var(--blue);color:#fff;font-weight:700;font-size:15px;border-radius:999px;padding:5px 20px;letter-spacing:.02em}
+.share{width:36px;height:36px;display:grid;place-items:center;color:var(--blue)}
+.share svg{width:20px;height:22px}
+.pad{padding:0 20px}
+.head{display:flex;gap:16px;padding:6px 20px 18px}
+.head .ic{width:118px;height:118px;border-radius:26px;overflow:hidden;flex:none;box-shadow:0 0 0 .5px rgba(0,0,0,.12)}
+.head .ic img{width:100%;height:100%;display:block}
+.head h1{font-size:22px;line-height:1.15;font-weight:700;margin:2px 0 3px}
+.head .sub{color:var(--dim);font-size:15px;margin:0}
+.head .row{display:flex;align-items:center;justify-content:space-between;margin-top:18px}
+.iap{color:var(--dim);font-size:10px;line-height:1.15;margin-top:4px}
+.strip{display:flex;overflow-x:auto;scrollbar-width:none;border-top:.5px solid var(--line);border-bottom:.5px solid var(--line);margin:0 20px;padding:10px 0}
+.strip::-webkit-scrollbar{display:none}
+.st{flex:none;width:110px;text-align:center;border-left:.5px solid var(--line);padding:0 6px}
+.st:first-child{border-left:0}
+.st .k{font-size:11px;color:var(--dim);text-transform:uppercase;font-weight:600;letter-spacing:.02em}
+.st .v{font-size:21px;font-weight:700;color:#6c6c70;margin:2px 0 1px;height:28px;display:grid;place-items:center}
+.st .v svg{width:24px;height:24px}
+.st .s{font-size:12px;color:var(--dim)}
+section{padding:20px 0 4px}
+h2{font-size:22px;font-weight:700;margin:0 0 10px;display:flex;justify-content:space-between;align-items:baseline}
+h2 a{font-size:17px;font-weight:400;color:var(--blue);text-decoration:none}
+.wn .meta{display:flex;justify-content:space-between;color:var(--dim);font-size:15px;margin-bottom:8px}
+.clamp{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+.txt{position:relative}
+.txt p,.txt ul{margin:0 0 10px}.txt ul{padding-left:18px}.txt h3{font-size:15px;margin:12px 0 6px}
+.more{color:var(--blue);font-size:15px;float:right;margin-top:-4px}
+.shots{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:0 20px;scroll-padding:20px}
+.shots::-webkit-scrollbar{display:none}
+.shot{flex:none;width:230px;aspect-ratio:660/1434;border-radius:20px;overflow:hidden;scroll-snap-align:start;box-shadow:0 0 0 .5px rgba(0,0,0,.12)}
+.shot img{width:100%;height:100%;object-fit:cover;display:block}
+.devs{display:flex;align-items:center;gap:6px;color:var(--dim);font-size:13px;padding:10px 20px 0}
+.devs svg{width:11px;height:14px}
+.dev{color:var(--blue);display:flex;justify-content:space-between;padding-top:14px;font-size:15px}
+.dev small{display:block;color:var(--dim);font-size:13px}
+.rt{display:flex;align-items:flex-end;gap:18px}
+.rt .big{font-size:58px;font-weight:700;line-height:.95;color:#3a3a3c}
+.rt .of{font-size:15px;color:#6c6c70;font-weight:600;text-align:center}
+.bars{flex:1}
+.bar{display:flex;align-items:center;gap:6px;height:11px}
+.bar .s{width:46px;text-align:right;font-size:7px;letter-spacing:1px;color:#6c6c70}
+.bar .t{flex:1;height:3px;border-radius:2px;background:var(--fill)}
+.bar .t i{display:block;height:100%;border-radius:2px;background:#6c6c70}
+.rc{text-align:right;color:var(--dim);font-size:14px;margin-top:4px}
+.revs{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:14px 20px 0}
+.revs::-webkit-scrollbar{display:none}
+.rev{flex:none;width:330px;background:var(--fill);border-radius:12px;padding:14px 16px;scroll-snap-align:start}
+.rev header{display:flex;justify-content:space-between;gap:8px;font-size:15px}
+.rev .d{color:var(--dim);font-size:13px;text-align:right;flex:none}
+.rev .stars{color:#ff9500;font-size:12px;margin:2px 0 6px}
+.rev p{margin:0;font-size:14px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden}
+.info{margin:0}
+.info div{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-bottom:.5px solid var(--line);font-size:15px}
+.info dt{color:var(--dim)}.info dd{margin:0;text-align:right}
+.tabbar{position:sticky;bottom:0;z-index:30;padding:6px 16px 26px;margin-top:20px;background:linear-gradient(transparent,rgba(255,255,255,.95) 30%)}
+.tb{display:flex;justify-content:space-around;background:rgba(246,246,248,.9);backdrop-filter:blur(20px);border-radius:999px;box-shadow:0 0 0 .5px rgba(0,0,0,.08),0 6px 20px rgba(0,0,0,.1);padding:6px 6px}
+.tb button{display:flex;flex-direction:column;align-items:center;gap:1px;font-size:10px;font-weight:500;color:#3c3c43;padding:4px 10px;border-radius:999px}
+.tb button.on{color:var(--blue);background:rgba(0,0,0,.05)}
+.tb svg{width:24px;height:24px}
+.toast{position:fixed;left:50%;bottom:110px;transform:translateX(-50%);background:rgba(30,30,30,.9);color:#fff;font-size:13px;padding:8px 14px;border-radius:999px;z-index:50;white-space:nowrap}
+.lb{position:fixed;inset:0;z-index:60;background:#000;display:flex;align-items:center;justify-content:center}
+.lb img{max-width:92%;max-height:84%;border-radius:22px}
+.lb .x{position:absolute;top:60px;right:18px;color:#fff;font-size:17px;font-weight:600}
+.lb .c{position:absolute;bottom:40px;color:#aaa;font-size:13px}
+</style>
+</head>
+<body>
+<div class="status" aria-hidden="true"><span>9:41</span><span class="r"><svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg viewBox="0 0 16 12"><path d="M8 2.5c2.3 0 4.4.9 6 2.4l1.2-1.3A10.4 10.4 0 008 .7 10.4 10.4 0 00.8 3.6L2 4.9a8.6 8.6 0 016-2.4zm0 3.6c1.3 0 2.5.5 3.4 1.3l1.2-1.3A6.6 6.6 0 008 4.3a6.6 6.6 0 00-4.6 1.8l1.2 1.3c.9-.8 2.1-1.3 3.4-1.3zM8 9.6l1.9-2A2.8 2.8 0 008 8a2.8 2.8 0 00-1.9.6z"/></svg><svg viewBox="0 0 27 12"><rect x=".5" y=".5" width="23" height="11" rx="3.5" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="20" height="8" rx="2"/><path d="M25 4v4c.8-.3 1.3-1.1 1.3-2S25.8 4.3 25 4z" opacity=".4"/></svg></span></div>
+<div class="navb" id="navb">
+  <button class="back" id="back"><svg viewBox="0 0 13 21"><path d="M11 2L2.5 10.5 11 19" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Search</button>
+  <div class="mini"><img src="img/icon.png?v=2" alt=""><button class="get gbtn">Get</button></div>
+  <button class="share" id="share" aria-label="Share"><svg viewBox="0 0 20 22"><path d="M10 1v13M6 5l4-4 4 4M6 9H3v12h14V9h-3" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+</div>
+
+<div class="head">
+  <div class="ic"><img src="img/icon.png?v=2" alt="Deseret Bookshelf app icon"></div>
+  <div style="flex:1">
+    <h1>Deseret Bookshelf</h1>
+    <p class="sub">Books, Audiobooks &amp; Podcasts</p>
+    <div class="row"><div><button class="get gbtn">Get</button><div class="iap">In-App<br>Purchases</div></div></div>
+  </div>
+</div>
+
+<div class="strip">
+  <div class="st"><div class="k">11K Ratings</div><div class="v">4.9</div><div class="s" style="color:#6c6c70;font-size:11px">★★★★★</div></div>
+  <div class="st"><div class="k">Ages</div><div class="v">4+</div><div class="s">Years Old</div></div>
+  <div class="st"><div class="k">Category</div><div class="v"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="4" width="4" height="16" rx="1"/><rect x="8.5" y="4" width="4" height="16" rx="1"/><rect x="14" y="5" width="4" height="15" rx="1" transform="rotate(-12 16 12)"/></svg></div><div class="s">Books</div></div>
+  <div class="st"><div class="k">Developer</div><div class="v"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="12" cy="10" r="3"/><path d="M6.5 18c1.2-2.5 3.2-3.5 5.5-3.5s4.3 1 5.5 3.5"/></svg></div><div class="s">Deseret Book…</div></div>
+  <div class="st"><div class="k">Language</div><div class="v">EN</div><div class="s">+ 1 More</div></div>
+  <div class="st"><div class="k">Size</div><div class="v">93.7</div><div class="s">MB</div></div>
+</div>
+
+<section class="pad wn">
+  <h2>What's New <a href="#" id="vh">Version History</a></h2>
+  <div class="meta"><span>Version 7.20.0</span><span>2d ago</span></div>
+  <div class="txt clamp" id="wn"><span data-m="on">Clean music has arrived. Find uplifting albums in Discover and keep them in your library. </span>Listen to your audiobooks with Apple CarPlay. Fixed an issue where the audio player stopped working when you opened an audiobook right after removing it from your library.</div>
+  <button class="more" data-t="wn">more</button>
+</section>
+
+<section>
+  <h2 class="pad">Preview</h2>
+  <div class="shots" id="shots" aria-label="Screenshots"></div>
+  <div class="devs"><svg viewBox="0 0 12 14"><rect x="2" y="1" width="8" height="12" rx="1.6" stroke="currentColor" fill="none"/></svg>iPhone <svg viewBox="0 0 12 14" style="margin-left:6px"><rect x="1" y="1" width="10" height="12" rx="1.4" stroke="currentColor" fill="none"/></svg>iPad</div>
+</section>
+
+<section class="pad" style="border-top:.5px solid var(--line);margin:16px 20px 0;padding-inline:0">
+  <div class="txt clamp" id="desc">
+    <p>Deseret Bookshelf: Books, Audiobooks<span data-m="on">, Music</span> &amp; Podcasts in One App</p>
+    <p>Find your next favorite read. Clean romance, suspense, fantasy, inspiring true stories and faith-filled books are all in one app. 📚🎧</p>
+    <p>Deseret Bookshelf is your library for uplifting, family-friendly reading and listening. Get lost in a page-turning novel, listen to an audiobook on your commute,<span data-m="on"> fill your home with uplifting music,</span> or spend a quiet moment in scripture study. Start free today. Subscribe to Deseret Bookshelf+ for unlimited access to more than 4,000 eBooks and the full audiobook collection.</p>
+    <h3>✨ WHAT'S INSIDE</h3>
+    <ul><li>Clean fiction: romance, suspense, mystery, fantasy and historical novels</li><li>Inspiring biographies, history and true stories</li><li>Faith, gospel and scripture study books from trusted authors</li><li>Family-friendly stories for every age</li></ul>
+    <h3>🎧 AUDIOBOOK PLAYER</h3>
+    <ul><li>Listen to more than 2,500 professionally narrated audiobooks</li><li>Take your books on the road with Apple CarPlay 🚗</li><li>Use playback speed, sleep timer, chapter skip and 30-second rewind</li></ul>
+    <p>Download now and find your next favorite book today.</p>
+  </div>
+  <button class="more" data-t="desc">more</button>
+  <div style="clear:both"></div>
+  <div class="dev"><span>Deseret Book Digital<small>Developer</small></span><span>›</span></div>
+</section>
+
+<section>
+  <h2 class="pad">Ratings &amp; Reviews <a href="#" class="sa">See All</a></h2>
+  <div class="pad rt">
+    <div><div class="big">4.9</div><div class="of">out of 5</div></div>
+    <div class="bars" id="bars"></div>
+  </div>
+  <div class="pad rc">11K Ratings</div>
+  <div class="revs" id="revs"></div>
+</section>
+
+<section class="pad">
+  <h2>Information</h2>
+  <dl class="info">
+    <div><dt>Provider</dt><dd>Deseret Book Digital</dd></div>
+    <div><dt>Size</dt><dd>93.7 MB</dd></div>
+    <div><dt>Category</dt><dd>Books</dd></div>
+    <div><dt>Compatibility</dt><dd>Works on this iPhone</dd></div>
+    <div><dt>Languages</dt><dd>English and 1 more</dd></div>
+    <div><dt>Age Rating</dt><dd>4+</dd></div>
+    <div><dt>In-App Purchases</dt><dd>Yes</dd></div>
+  </dl>
+</section>
+
+<div class="tabbar"><div class="tb">
+  <button><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 9h16M8 3v4M16 3v4"/></svg>Today</button>
+  <button><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 8h10a4 4 0 014 4v1a3 3 0 01-5.3 1.9L14.5 14h-5l-1.2.9A3 3 0 013 13v-1a4 4 0 014-4z"/></svg>Games</button>
+  <button class="on"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l9 5-9 5-9-5z"/><path d="M3 12l9 5 9-5M3 16.5l9 5 9-5" stroke="currentColor" stroke-width="1.6" fill="none"/></svg>Apps</button>
+  <button><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="7" r="3.5"/><path d="M11 10h2v6h-2zM5 17h14v3H5z"/></svg>Arcade</button>
+  <button><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/></svg>Search</button>
+</div></div>
+
+<div class="lb" id="lb" hidden><button class="x" id="lx">Done</button><img id="lbi" alt=""><div class="c" id="lbc"></div></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const order=[1,3,8,7,6,2,5,4];
+const caps=["Bought It at Deseret Book?","Get Unlimited Access With Bookshelf+","Books You Can Feel Good About","Your Audiobooks, Ready to Play","Content You Won't Find Anywhere Else","Everything You Love, On the Go","Find Your Next Favorite Read","Save What Speaks to You"];
+$('#shots').innerHTML=caps.map((c,i)=>`<button class="shot" data-i="${i}" aria-label="Open screenshot ${i+1}: ${c}"><img src="img/as${order[i]}.webp?v=4" alt="${c}"></button>`).join('');
+let cur=0;const lb=$('#lb');
+const show=i=>{cur=(i+caps.length)%caps.length;$('#lbi').src=`img/as${order[cur]}.webp?v=4`;$('#lbi').alt=caps[cur];$('#lbc').textContent=`${cur+1} of ${caps.length}`};
+document.querySelectorAll('.shot').forEach(b=>b.addEventListener('click',()=>{show(+b.dataset.i);lb.hidden=false}));
+$('#lx').addEventListener('click',()=>lb.hidden=true);
+lb.addEventListener('click',e=>{if(e.target===lb)lb.hidden=true});
+let sx=0;lb.addEventListener('touchstart',e=>sx=e.touches[0].clientX);lb.addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-sx;if(Math.abs(d)>40)show(cur+(d<0?1:-1))});
+$('#lbi').addEventListener('click',()=>show(cur+1));
+document.querySelectorAll('.more').forEach(b=>b.addEventListener('click',()=>{$('#'+b.dataset.t).classList.remove('clamp');b.remove()}));
+$('#bars').innerHTML=[92,5,1.5,.6,.9].map((p,i)=>`<div class="bar"><span class="s">${'★'.repeat(5-i)}</span><span class="t"><i style="width:${p}%"></i></span></div>`).join('');
+const revs=[['My go-to for the commute','Nov 24','I listen every morning on the drive to work, and now that it works with CarPlay I never have to touch my phone. The library has grown a lot this year.',5],['Love it, one request','Nov 9','The new reader is beautiful and the sepia mode is easy on my eyes at night. I would love a way to sort my library by series so the books stay in order.',4]];
+$('#revs').innerHTML=revs.map(([t,d,x,s])=>`<article class="rev"><header><b>${t}</b><span class="d">${d}<br>Sample reviewer</span></header><div class="stars">${'★'.repeat(s)}${'☆'.repeat(5-s)}</div><p>${x}</p></article>`).join('');
+const nb=$('#navb'),hd=document.querySelector('.head');
+addEventListener('scroll',()=>nb.classList.toggle('sc',scrollY>hd.offsetTop+hd.offsetHeight-90));
+const toast=m=>{const t=document.createElement('div');t.className='toast';t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),1600)};
+document.querySelectorAll('.gbtn').forEach(b=>b.addEventListener('click',()=>toast('Downloads the app in the live store')));
+$('#back').addEventListener('click',()=>scrollTo({top:0,behavior:'smooth'}));
+$('#share').addEventListener('click',()=>toast('Opens the share sheet'));
+document.querySelectorAll('a[href="#"]').forEach(a=>a.addEventListener('click',e=>e.preventDefault()));
+}
+</script>
+</body>
+</html>
