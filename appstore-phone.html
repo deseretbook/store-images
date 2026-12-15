@@ -58,9 +58,11 @@ h2 a{font-size:17px;font-weight:400;color:var(--blue);text-decoration:none}
 .shot{flex:none;width:230px;aspect-ratio:660/1434;border-radius:20px;overflow:hidden;scroll-snap-align:start;box-shadow:0 0 0 .5px rgba(0,0,0,.12)}
 .shot img{width:100%;height:100%;object-fit:cover;display:block}
 .shot.wide{width:310px;aspect-ratio:4/3}
-.seg{display:flex;margin:0 20px 12px;padding:2px;border-radius:9px;background:var(--fill)}
-.seg button{flex:1;border:0;background:none;color:var(--ink);font:500 13px inherit;font-family:inherit;padding:6px 0;border-radius:7px}
-.seg button[aria-pressed=true]{background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.devl{display:flex;align-items:center;gap:6px;color:var(--dim);font-size:13px;padding:10px 20px 0;background:none;border:0;font-family:inherit}
+.devl svg{width:11px;height:14px}
+button.devl{color:var(--blue);font-size:15px;padding-top:12px}
+#shots-iPad{margin-top:12px}
+.shots[hidden]{display:none}
 .devs{display:flex;align-items:center;gap:6px;color:var(--dim);font-size:13px;padding:10px 20px 0}
 .devs svg{width:11px;height:14px}
 .dev{color:var(--blue);display:flex;justify-content:space-between;padding-top:14px;font-size:15px}
@@ -131,8 +133,10 @@ h2 a{font-size:17px;font-weight:400;color:var(--blue);text-decoration:none}
 
 <section>
   <h2 class="pad">Preview</h2>
-  <div class="seg" id="seg" role="group" aria-label="Screenshots for"><button data-k="iPhone" aria-pressed="true">iPhone</button><button data-k="iPad" aria-pressed="false">iPad</button></div>
-  <div class="shots" id="shots" aria-label="Screenshots"></div>
+  <div class="shots" id="shots-iPhone" aria-label="iPhone screenshots"></div>
+  <div class="devl"><svg viewBox="0 0 12 14"><rect x="2" y="1" width="8" height="12" rx="1.6" stroke="currentColor" fill="none"/></svg>iPhone</div>
+  <div class="shots" id="shots-iPad" aria-label="iPad screenshots" hidden></div>
+  <button class="devl" id="ipadBtn" aria-expanded="false" aria-controls="shots-iPad"><svg viewBox="0 0 12 14"><rect x="1" y="1" width="10" height="12" rx="1.4" stroke="currentColor" fill="none"/></svg>iPad</button>
   
 </section>
 
@@ -205,9 +209,9 @@ const caps=["Access all your Deseret Book digital purchases in your pocket","Get
 const sets={iPhone:n=>`img/as${n}.webp?v=6`,iPad:n=>`img/ipad${n}.webp?v=1`};let dev='iPhone';
 let cur=0;const lb=$('#lb');
 const show=i=>{cur=(i+caps.length)%caps.length;$('#lbi').src=sets[dev](cur+1);$('#lbi').alt=caps[cur];$('#lbc').textContent=`${cur+1} of ${caps.length}`};
-const render=()=>{const sh=$('#shots');sh.innerHTML=caps.map((c,i)=>`<button class="shot${dev==='iPad'?' wide':''}" data-i="${i}" aria-label="Open ${dev} screenshot ${i+1}: ${c}"><img src="${sets[dev](i+1)}" alt="${c}"></button>`).join('');sh.querySelectorAll('.shot').forEach(b=>b.addEventListener('click',()=>{show(+b.dataset.i);lb.hidden=false}));sh.scrollLeft=0};
-document.querySelectorAll('#seg button').forEach(b=>b.addEventListener('click',()=>{dev=b.dataset.k;document.querySelectorAll('#seg button').forEach(x=>x.setAttribute('aria-pressed',x===b));render()}));
-render();
+const render=k=>{const sh=$('#shots-'+k);sh.innerHTML=caps.map((c,i)=>`<button class="shot${k==='iPad'?' wide':''}" data-i="${i}" aria-label="Open ${k} screenshot ${i+1}: ${c}"><img src="${sets[k](i+1)}" alt="${c}" loading="lazy"></button>`).join('');sh.querySelectorAll('.shot').forEach(b=>b.addEventListener('click',()=>{dev=k;show(+b.dataset.i);lb.hidden=false}))};
+render('iPhone');render('iPad');
+const ib=$('#ipadBtn');ib.addEventListener('click',()=>{const w=$('#shots-iPad'),open=w.hidden;w.hidden=!open;ib.setAttribute('aria-expanded',open)});
 $('#lx').addEventListener('click',()=>lb.hidden=true);
 lb.addEventListener('click',e=>{if(e.target===lb)lb.hidden=true});
 let sx=0;lb.addEventListener('touchstart',e=>sx=e.touches[0].clientX);lb.addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-sx;if(Math.abs(d)>40)show(cur+(d<0?1:-1))});

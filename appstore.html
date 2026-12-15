@@ -67,16 +67,17 @@ h1{font-size:30px;line-height:1.12;margin:0 0 4px;font-weight:700;letter-spacing
 .stat .s{font-size:11px;color:var(--faint);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .stars{color:var(--dim);letter-spacing:1px;font-size:11px}
 /* screenshots */
-.shots-wrap{position:relative;margin-top:12px}
-.seg{display:inline-flex;gap:2px;margin-top:22px;padding:2px;border-radius:9px;background:var(--card)}
-.seg button{border:0;background:none;color:var(--dim);font:500 13px var(--sans);padding:5px 18px;border-radius:7px;cursor:pointer}
-.seg button[aria-pressed=true]{background:var(--line);color:var(--ink)}
+.shots-wrap{position:relative;margin-top:22px}
+.devl{display:flex;align-items:center;gap:8px;color:var(--dim);font:500 15px var(--sans);padding:14px 0 4px;background:none;border:0}
+.devl svg{width:13px;height:18px}
+button.devl{cursor:pointer;color:var(--blue)}
+button.devl:hover{text-decoration:underline}
 .shots{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:4px}
 .shots::-webkit-scrollbar{display:none}
 .shot{flex:none;width:calc((100% - 56px)/4.6);min-width:170px;scroll-snap-align:start;border-radius:18px;overflow:hidden;border:1px solid rgba(255,255,255,.08);aspect-ratio:2640/5736;max-width:100%;padding:0;background:#111;transition:transform .2s}
 .shot:hover{transform:translateY(-2px)}
 .shot img{width:100%;height:100%;object-fit:cover;display:block}
-.shot.wide{aspect-ratio:4/3;width:calc((100% - 28px)/2.3);min-width:300px}
+.shot.wide{aspect-ratio:4/3;width:calc((100% - 14px)/2);min-width:300px}
 .nb{position:absolute;top:50%;transform:translateY(-50%);width:34px;height:34px;border-radius:50%;background:rgba(60,60,62,.9);display:grid;place-items:center;box-shadow:0 2px 10px rgba(0,0,0,.4);z-index:2}
 .nb svg{width:14px;height:14px}
 .nb.p{left:-14px}.nb.n{right:-14px}
@@ -234,13 +235,19 @@ footer .lang a{color:var(--dim)}
       <div class="stat"><div class="k">Size</div><div class="v">93.7</div><div class="s">MB</div></div>
     </div>
 
-    <div class="seg" id="seg" role="group" aria-label="Screenshots for"><button data-k="iPhone" aria-pressed="true">iPhone</button><button data-k="iPad" aria-pressed="false">iPad</button></div>
     <div class="shots-wrap">
-      <button class="nb p" id="prev" aria-label="Previous screenshots" disabled><svg viewBox="0 0 14 14"><path d="M9 2L4 7l5 5" stroke="currentColor" stroke-width="1.8" fill="none"/></svg></button>
-      <div class="shots" id="shots" tabindex="0" aria-label="Screenshots"></div>
-      <button class="nb n" id="next" aria-label="Next screenshots"><svg viewBox="0 0 14 14"><path d="M5 2l5 5-5 5" stroke="currentColor" stroke-width="1.8" fill="none"/></svg></button>
+      <button class="nb p" data-k="iPhone" aria-label="Previous iPhone screenshots" disabled><svg viewBox="0 0 14 14"><path d="M9 2L4 7l5 5" stroke="currentColor" stroke-width="1.8" fill="none"/></svg></button>
+      <div class="shots" id="shots-iPhone" tabindex="0" aria-label="iPhone screenshots"></div>
+      <button class="nb n" data-k="iPhone" aria-label="Next iPhone screenshots"><svg viewBox="0 0 14 14"><path d="M5 2l5 5-5 5" stroke="currentColor" stroke-width="1.8" fill="none"/></svg></button>
     </div>
-    <div class="dev"><span><svg viewBox="0 0 12 14"><rect x="2" y="1" width="8" height="12" rx="1.6" stroke="currentColor" fill="none"/></svg><svg viewBox="0 0 12 14"><rect x="1" y="1" width="10" height="12" rx="1.4" stroke="currentColor" fill="none"/></svg> iPhone, iPad</span><span>Swipe or use ← → to browse</span></div>
+    <div class="devl"><svg viewBox="0 0 12 16"><rect x="1.5" y="1" width="9" height="14" rx="2" stroke="currentColor" stroke-width="1.3" fill="none"/></svg>iPhone</div>
+    <div class="shots-wrap" id="wrap-iPad" hidden>
+      <button class="nb p" data-k="iPad" aria-label="Previous iPad screenshots" disabled><svg viewBox="0 0 14 14"><path d="M9 2L4 7l5 5" stroke="currentColor" stroke-width="1.8" fill="none"/></svg></button>
+      <div class="shots" id="shots-iPad" tabindex="0" aria-label="iPad screenshots"></div>
+      <button class="nb n" data-k="iPad" aria-label="Next iPad screenshots"><svg viewBox="0 0 14 14"><path d="M5 2l5 5-5 5" stroke="currentColor" stroke-width="1.8" fill="none"/></svg></button>
+    </div>
+    <button class="devl" id="ipadBtn" aria-expanded="false" aria-controls="wrap-iPad"><svg viewBox="0 0 14 16"><rect x="1" y="1.5" width="12" height="13" rx="1.8" stroke="currentColor" stroke-width="1.3" fill="none"/></svg>iPad</button>
+    <div class="dev"><span></span><span>Swipe or use ← → to browse</span></div>
 
     <section>
       <div class="desc clamp" id="desc">
@@ -367,18 +374,18 @@ $('#mbtn').addEventListener('click',()=>$('#side').classList.toggle('show'));
 
 const caps=["Access all your Deseret Book digital purchases in your pocket","Get Unlimited Access With Bookshelf+","Books You Can Feel Good About","Your Audiobooks, Ready to Play","Content You Won't Find Anywhere Else","Everything You Love, On the Go","Find Your Next Favorite Read","Save What Speaks to You"];
 const sets={iPhone:n=>`img/as${n}.webp?v=6`,iPad:n=>`img/ipad${n}.webp?v=1`};
-let dev='iPhone',items=[];
-const shots=$('#shots');
-const step=d=>{shots.scrollBy({left:d*shots.clientWidth*.8,behavior:'smooth'})};
-const upd=()=>{$('#prev').disabled=shots.scrollLeft<4;$('#next').disabled=shots.scrollLeft+shots.clientWidth>=shots.scrollWidth-4};
-shots.addEventListener('scroll',upd);new ResizeObserver(upd).observe(shots);
-$('#prev').addEventListener('click',()=>step(-1));$('#next').addEventListener('click',()=>step(1));
+let dev='iPhone';
+const shots=$('#shots-iPhone');
+const step=(d,el=shots)=>{el.scrollBy({left:d*el.clientWidth*.8,behavior:'smooth'})};
+const updOf=k=>{const el=$('#shots-'+k),w=el.parentElement;w.querySelector('.nb.p').disabled=el.scrollLeft<4;w.querySelector('.nb.n').disabled=el.scrollLeft+el.clientWidth>=el.scrollWidth-4};
+const upd=()=>updOf('iPhone');
+document.querySelectorAll('.nb[data-k]').forEach(b=>b.addEventListener('click',()=>step(b.classList.contains('p')?-1:1,$('#shots-'+b.dataset.k))));
 
 let cur=0;const lb=$('#lb');
-const show=i=>{cur=(i+items.length)%items.length;$('#lbi').src=sets[dev](cur+1);$('#lbi').alt=caps[cur];$('#lbc').textContent=`${cur+1} of ${items.length}`};
-const render=()=>{shots.innerHTML=caps.map((c,i)=>`<button class="shot${dev==='iPad'?' wide':''}" data-i="${i}" aria-label="Open ${dev} screenshot ${i+1}: ${c}"><img src="${sets[dev](i+1)}" alt="${c}" loading="${i<5?'eager':'lazy'}"></button>`).join('');items=[...shots.children];items.forEach(b=>b.addEventListener('click',()=>{show(+b.dataset.i);lb.hidden=false;$('#lx').focus()}));shots.scrollLeft=0;upd()};
-document.querySelectorAll('#seg button').forEach(b=>b.addEventListener('click',()=>{dev=b.dataset.k;document.querySelectorAll('#seg button').forEach(x=>x.setAttribute('aria-pressed',x===b));render()}));
-render();
+const show=i=>{cur=(i+caps.length)%caps.length;$('#lbi').src=sets[dev](cur+1);$('#lbi').alt=caps[cur];$('#lbc').textContent=`${dev} · ${cur+1} of ${caps.length}`};
+const render=k=>{const el=$('#shots-'+k);el.innerHTML=caps.map((c,i)=>`<button class="shot${k==='iPad'?' wide':''}" data-i="${i}" aria-label="Open ${k} screenshot ${i+1}: ${c}"><img src="${sets[k](i+1)}" alt="${c}" loading="${k==='iPhone'&&i<5?'eager':'lazy'}"></button>`).join('');[...el.children].forEach(b=>b.addEventListener('click',()=>{dev=k;show(+b.dataset.i);lb.hidden=false;$('#lx').focus()}));el.addEventListener('scroll',()=>updOf(k));new ResizeObserver(()=>updOf(k)).observe(el)};
+render('iPhone');render('iPad');
+const ib=$('#ipadBtn');ib.addEventListener('click',()=>{const w=$('#wrap-iPad'),open=w.hidden;w.hidden=!open;ib.setAttribute('aria-expanded',open);if(open){updOf('iPad')}});
 $('#lp').addEventListener('click',()=>show(cur-1));$('#ln').addEventListener('click',()=>show(cur+1));
 $('#lx').addEventListener('click',()=>lb.hidden=true);
 lb.addEventListener('click',e=>{if(e.target===lb)lb.hidden=true});
