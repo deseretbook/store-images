@@ -72,6 +72,7 @@ h1{font-size:30px;line-height:1.12;margin:0 0 4px;font-weight:700;letter-spacing
 .devl svg{width:13px;height:18px}
 button.devl{cursor:pointer;color:var(--blue)}
 button.devl:hover{text-decoration:underline}
+button.devl[aria-expanded=true]{color:var(--dim);text-decoration:none;cursor:default}
 .shots{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:4px}
 .shots::-webkit-scrollbar{display:none}
 .shot{flex:none;width:calc((100% - 56px)/4.6);min-width:170px;scroll-snap-align:start;border-radius:18px;overflow:hidden;border:1px solid rgba(255,255,255,.08);aspect-ratio:2640/5736;max-width:100%;padding:0;background:#111;transition:transform .2s}
